@@ -11,6 +11,19 @@
 
 ---
 
+
+## 🗺️ Interactive 23-Pillar Architecture Flow (Mermaid.js)
+
+```mermaid
+flowchart LR
+    S1["Stage 1: Secrets & Infra\n(Pillars 22, 16, 15, 13, 01-07, 14)"] --> S2["Stage 2: CI/CD & AI Gate\n(Pillars 02, 20, 23, 19)"]
+    S2 --> S3["Stage 3: FinTech & Web3\n(Pillars 08-12, 21)"]
+    S3 --> S4["Stage 4: SOAR & DFIR Brain\n(Pillars 17, 18)"]
+    S4 -.->|Auto-Block & Forensics| S1
+```
+
+---
+
 ## 1. How the Real 23-Pillar Autonomous Engine Works
 
 Unlike static documentation wrappers, `master_enterprise_security_orchestrator.py` dynamically synchronizes all **23 Core Security Pillars** (`Pillar-01` through `Pillar-23`) from `md-shafiq-cloud-architect`, loads the real Python guard modules into memory via `importlib`, binds their executable security functions, and chains them across four active defense stages:
