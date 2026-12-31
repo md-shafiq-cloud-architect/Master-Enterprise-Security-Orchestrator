@@ -49,7 +49,7 @@ def test_tier_b1_and_a5_live_stateful_cloud_and_cleanup():
     sts = boto3.client("sts", region_name="us-east-1")
     ssm = boto3.client("ssm", region_name="us-east-1")
     for mode in ("audit", "canary", "enforce"):
-        res = orch.execute_23_pillar_pipeline(mode=mode, event={"cidr": "10.0.0.0/16", "image_tag": "sha256:abc", "oidc_immutable_sub": True, "aml_risk_score": 90.0, "sar_triggered": True}, ssm_client=ssm, sts_client=sts)
+        res = orch.execute_28_pillar_pipeline(mode=mode, event={"cidr": "10.0.0.0/16", "image_tag": "sha256:abc", "oidc_immutable_sub": True, "aml_risk_score": 90.0, "sar_triggered": True}, ssm_client=ssm, sts_client=sts)
         assert res["status"] == "ORCHESTRATED_23_PILLARS"
     assert orch.cleanup_resources(ssm) is True
     assert len(orch.CREATED_RESOURCES) == 0

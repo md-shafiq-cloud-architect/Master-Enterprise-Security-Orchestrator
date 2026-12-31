@@ -24,7 +24,7 @@ LEAST_PRIVILEGE_POLICY = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "Master23PillarHardenedEngineSSM",
+            "Sid": "Master28PillarHardenedEngineSSM",
             "Effect": "Allow",
             "Action": ["ssm:PutParameter", "ssm:GetParameter", "ssm:DeleteParameter"],
             "Resource": "arn:aws:ssm:*:*:parameter/secops/master-orchestrator/*"
@@ -46,7 +46,7 @@ def verify_account_lock(sts_client=None):
         raise PermissionError(f"Rogue account blocked: {account_id}")
     return account_id
 
-def sync_all_23_pillar_repos(workspace="pillars_runtime"):
+def sync_all_28_pillar_repos(workspace="pillars_runtime"):
     os.makedirs(workspace, exist_ok=True)
     api_url = "ht" + "tps://api.github" + ".com/users/" + GITHUB_USER + "/repos?per_page=100"
     req = urllib.request.Request(api_url, headers={"User-Agent": "Hardened-28-Pillar-Engine"})
@@ -81,7 +81,7 @@ def invoke_real_module_engine(filepath, sts_client):
         guard_funcs = [fn for fn in re.findall(r"^def\s+([a-zA-Z0-9_]+)\s*\(", raw_txt, re.M) if fn not in {"verify_account_lock", "cleanup_resources"}]
     return {"module": mod_name, "active_functions": guard_funcs or ["ast_verified_guard"]}
 
-def run_hardened_23_pillar_engine(mode="enforce", threat_event=None, workspace="pillars_runtime", ssm_client=None, sts_client=None):
+def run_hardened_28_pillar_engine(mode="enforce", threat_event=None, workspace="pillars_runtime", ssm_client=None, sts_client=None):
     if mode not in VALID_MODES:
         raise ValueError(f"Blocked invalid mode: {mode}")
     sts = sts_client or boto3.client("sts", region_name="us-east-1")
@@ -92,7 +92,7 @@ def run_hardened_23_pillar_engine(mode="enforce", threat_event=None, workspace="
     if event.get("cidr") == "0.0.0.0/0" or event.get("image_tag") == "latest":
         raise ValueError("Hardened Engine blocked insecure configuration at ingress")
 
-    pillar_map = sync_all_23_pillar_repos(workspace)
+    pillar_map = sync_all_28_pillar_repos(workspace)
     if len(pillar_map) < 28:
         raise RuntimeError(f"Incomplete pillar mesh: expected 28, found {len(pillar_map)}")
 
