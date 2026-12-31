@@ -20,7 +20,7 @@ def test_tier_a2_uniform_contract_symbols():
     assert callable(orch.verify_account_lock)
     assert callable(orch.cleanup_resources)
     all_pillars = {p for stage in orch.PILLAR_STAGE_MAP.values() for p in stage}
-    assert len(all_pillars) == 23
+    assert len(all_pillars) == 28
 
 def test_tier_a3_zero_trust_rogue_account_hijack_block():
     rogue_sts = boto3.client("sts", region_name="us-east-1")

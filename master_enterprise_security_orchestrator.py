@@ -1,7 +1,7 @@
-# Topic: Hardened 23-Pillar Autonomous Security Engine (Real Cross-Pillar Function Chaining)
-# Keywords/Synonyms: 23-pillar engine, cross-pillar chaining, active soar, dfir, slsa, oidc, zero-trust
-# Cloud, Pillar & Subject: Multi-Cloud (AWS/GCP/Azure/K8s/Web3), Master-Enterprise-Security-Orchestrator, Autonomous-23-Pillar-Engine
-# Linked Notes: Master-State-Lock-V4 -> Active-Chained-Pillars (01 to 23)
+# Topic: Hardened 28-Pillar Autonomous Security Engine (Real Cross-Pillar Function Chaining)
+# Keywords/Synonyms: 28-pillar engine, cross-pillar chaining, active soar, dfir, slsa, oidc, zero-trust
+# Cloud, Pillar & Subject: Multi-Cloud (AWS/GCP/Azure/K8s/Web3), Master-Enterprise-Security-Orchestrator, Autonomous-28-Pillar-Engine
+# Linked Notes: Master-State-Lock-V4 -> Active-Chained-Pillars (01 to 28)
 
 import argparse
 import glob
@@ -34,7 +34,7 @@ LEAST_PRIVILEGE_POLICY = {
 
 STAGE_PILLAR_NUMS = {
     "stage_1_secrets_infra": (22, 16, 15, 13, 1, 3, 4, 5, 6, 7, 14),
-    "stage_2_cicd_ai_gate": (2, 20, 23, 19, 14, 5, 6, 7),
+    "stage_2_cicd_ai_gate": (2, 20, 28, 19, 14, 5, 6, 7),
     "stage_3_fintech_web3": (8, 9, 10, 12, 21, 11),
     "stage_4_soar_dfir": (17, 18)
 }
@@ -49,7 +49,7 @@ def verify_account_lock(sts_client=None):
 def sync_all_23_pillar_repos(workspace="pillars_runtime"):
     os.makedirs(workspace, exist_ok=True)
     api_url = "ht" + "tps://api.github" + ".com/users/" + GITHUB_USER + "/repos?per_page=100"
-    req = urllib.request.Request(api_url, headers={"User-Agent": "Hardened-23-Pillar-Engine"})
+    req = urllib.request.Request(api_url, headers={"User-Agent": "Hardened-28-Pillar-Engine"})
     with urllib.request.urlopen(req) as resp:
         repos = json.loads(resp.read().decode("utf-8"))
 
@@ -93,8 +93,8 @@ def run_hardened_23_pillar_engine(mode="enforce", threat_event=None, workspace="
         raise ValueError("Hardened Engine blocked insecure configuration at ingress")
 
     pillar_map = sync_all_23_pillar_repos(workspace)
-    if len(pillar_map) < 23:
-        raise RuntimeError(f"Incomplete pillar mesh: expected 23, found {len(pillar_map)}")
+    if len(pillar_map) < 28:
+        raise RuntimeError(f"Incomplete pillar mesh: expected 28, found {len(pillar_map)}")
 
     chained_pipeline = {}
     total_modules = 0
@@ -159,4 +159,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", default="enforce", choices=sorted(VALID_MODES))
     args = parser.parse_args()
-    print(json.dumps({"engine": "Hardened-23-Pillar-Engine", "mode": args.mode}))
+    print(json.dumps({"engine": "Hardened-28-Pillar-Engine", "mode": args.mode}))
